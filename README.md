@@ -2,7 +2,7 @@
 
 MSF 8615 Derivatives, Villanova University. Team: Tommy Convey, Conner Decker, Josh Wade.
 
-**Live app:** [Streamlit link, once deployed]
+**Live app:** https://compute-risk-desk.streamlit.app/
 
 Backup screenshots of the running app (Dec 2, 2026) are in [`docs/screenshots/`](docs/screenshots/).
 
@@ -131,11 +131,11 @@ reruns from top to bottom on every click), with caching, layout and deployment.
 We used Claude (Anthropic) to plan the app, write the code and tests, and draft this README. The question comes from our Nov 17 presentation. Claude looked up the published numbers and their sources on Dec 2, 2026, and every expected value in the tests has its source or its arithmetic written next to it. [Team: add one sentence on what you re-checked by hand yourselves.] Details are in `AI_LOG.md`.
 
 ## Team contributions
-| Name | GitHub username | Main contributions |
-|---|---|---|
-| Conner Decker | [username] | [contribution] |
-| Tommy Convey | [username] | [contribution] |
-| Josh Wade | [username] | [contribution] |
+| Name | GitHub username | Own-account commit | Main contributions |
+|---|---|---|---|
+| Conner Decker | connerrdecker-boop | [63765ba](https://github.com/connerrdecker-boop/compute-risk-desk/commit/63765bac85710e9753bb732646bee0c3373f8673) | Set the question from our Nov 17 presentation, directed the build with Claude, created the repository, uploaded the app and deployed it on Streamlit |
+| Tommy Convey | [username] | [commit link] | [contribution] |
+| Josh Wade | [username] | [commit link] | [contribution] |
 
 ---
 
