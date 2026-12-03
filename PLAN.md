@@ -17,16 +17,15 @@ Ship the compute-cost app for the Dec 8 demo: deployed on Streamlit, critic and 
 - 2026-12-02: The cap is priced with Black's model after matching the average's mean and variance, and by simulation next to it, so one number has two methods.
 - 2026-12-02: Volatility (30%), the risk-free rate (4%) and margin (300 and 225 dollars a contract) are assumptions and are labeled that way. CME has not published margins.
 - 2026-12-02: Third pass, looks only. Dark theme, bundled open-license fonts, a header drawn from the live simulation, chart cards and styled tables. No formula changed. The page repeats its colors in CSS so it still looks right if `.streamlit/config.toml` is missing.
+- 2026-12-02: Repository is connerrdecker-boop/compute-risk-desk, deployed at https://compute-risk-desk.streamlit.app/. Backup screenshots are in docs/screenshots/.
 - 2026-12-02: Still left out: fees, bid-ask spread, the provider's short hedge, more than one month, jumps and mean reversion in the price model.
 - 2026-12-02: Contracts round to whole numbers with halves rounding up (not Python's round, which rounds 2.5 down).
 
 ## Next steps
-1. Push the files to the team repository and check the green tick from the tests workflow.
-2. Deploy on share.streamlit.io and put the link at the top of the README.
-3. Run the critic in a new session. Log every finding in `AI_LOG.md` section 2, check each one ourselves, fix or explain.
-4. Run the examiner, answer its questions as a team, paste its report into `AI_LOG.md` section 3, and save the conversation for Brightspace.
-5. Tommy and Josh each make their own commit. Fill in usernames and contributions in the README.
-6. Take screenshots of the working app as a backup for the demo.
+1. Run the critic in a new session. Log every finding in `AI_LOG.md` section 2, check each one ourselves, fix or explain.
+2. Run the examiner, answer its questions as a team, paste its report into `AI_LOG.md` section 3, and save the conversation for Brightspace.
+3. Tommy and Josh each make their own commit. Fill in usernames and contributions in the README.
+4. Open the live app (https://compute-risk-desk.streamlit.app/) on a laptop and a phone and click through every tab.
 
 ## Open questions
 - Check the contract status again on Dec 7 in case the CFTC or CME announces something before the demo.
