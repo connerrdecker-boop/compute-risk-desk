@@ -1,0 +1,7 @@
+# Look of the app. Streamlit Community Cloud reads this file from the repository.
+[theme]
+base = "dark"
+primaryColor = "#ff9a3c"
+backgroundColor = "#0f1530"
+secondaryBackgroundColor = "#161d3f"
+textColor = "#eef1fb"

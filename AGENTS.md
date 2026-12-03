@@ -8,7 +8,7 @@ and current. When an agent makes the same mistake twice, add a rule here.
 - Teams have 3-5 students. Each member needs at least one own-account commit visible on GitHub.
 - Read RUBRIC.md for assessment criteria. Do not alter it to improve a score.
 - MSF 8615 Derivatives (Villanova) student team project, built with Streamlit.
-- App: [one sentence: what question does the app help a user answer?]
+- App: for a company that needs GPUs for a month, should it pay by the hour, reserve capacity, lock the price with CME's planned H100 compute futures, or buy a price cap, and what does each choice cost and risk?
 - Users: classmates and recruiters. Explain every result in plain English on screen.
 
 ## Structure
@@ -80,6 +80,18 @@ Keep each step small enough for us to review in one sitting.
   State units in every docstring.
 - Never put API keys or passwords in code. Use Streamlit secrets or Codespaces secrets.
 - One feature or fix per step. Keep changes small enough for us to review.
+- Compute futures are not trading yet. Every futures price is a scenario. Never label one as a
+  market price or a quote.
+- Prices are dollars per GPU-hour. One GPU-month is 730 hours, the size of one contract.
+- `ui.py` holds the style sheet and HTML blocks. It is display only. Put dollar amounts through
+  its `_t` helper so `$` never reaches Streamlit's math renderer.
+- `simulate.py` holds the Monte Carlo code and `charts.py` only draws charts. Neither holds
+  formulas that are not in `pricing.py` or tested in `tests/test_simulate.py`.
+- Simulations use a fixed seed. Test them against a formula, a hand calculation or an identity,
+  with the tolerance stated in standard errors. Never test a simulation against itself.
+- Volatility, the risk-free rate and margin levels are assumptions. Label them on screen.
+- Do not add Silicon Data's daily index values to `data/` or the app. Its terms of use do not
+  allow copying them. Use the pseudo month, or single published figures quoted with a source.
 
 ## Before you say a task is done
 1. Run `pytest` and report the result.
