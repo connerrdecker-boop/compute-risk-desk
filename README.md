@@ -135,7 +135,7 @@ We used Claude (Anthropic) to plan the app, write the code and tests, and draft 
 |---|---|---|---|
 | Conner Decker | connerrdecker-boop | [63765ba](https://github.com/connerrdecker-boop/compute-risk-desk/commit/63765bac85710e9753bb732646bee0c3373f8673) | Set the question from our Nov 17 presentation, directed the build with Claude, created the repository, uploaded the app and deployed it on Streamlit |
 | Tommy Convey | [username] | [commit link] | [contribution] |
-| Josh Wade | [username] | [commit link] | [contribution] |
+| Josh Wade | joshwade1122-pixel | [fe798bd](https://github.com/connerrdecker-boop/compute-risk-desk/commit/fe798bd) | Co-presented the Nov 17 compute futures presentation, presented the app demo, and re-checked the Decide and Hedge numbers by hand |
 
 ---
 
