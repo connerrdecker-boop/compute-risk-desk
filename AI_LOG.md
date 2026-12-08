@@ -32,25 +32,37 @@ second agent's opinion is not proof.
 | | | | | | |
 
 ## 3. Examiner practice
-Before the demo, run the examiner agent with `RUBRIC.md` and paste its report here. Practice scores
-do not determine grades.
+Run in claude.ai (Claude Opus 5.5) following `.github/agents/examiner.agent.md`, read-only. Practice scores do not determine grades; the instructor does.
 
-- Date and commit reviewed:
-- Team members (3-5), GitHub usernames, and own-commit links:
-- Evidence inspected and evidence it could not see:
+- Date and commit reviewed: 2026-12-08, commit cd2b268
+- Team members, GitHub usernames, and own-commit links: Conner Decker, connerrdecker-boop, 63765ba; Tommy Convey, tommyconvey-lang, 6867445; Josh Wade, joshwade1122-pixel, fe798bd
+- Evidence inspected: RUBRIC.md, README.md, AGENTS.md, AI_LOG.md, app code, tests/ (99 test functions across 5 files), data/, docs/screenshots/, commit history. Evidence it could not see: test output (the examiner did not run tests; pytest results are as reported in section 1), and the deployed app beyond the team's own account and screenshots.
+
+Practice questions (answered by Josh; Conner was out sick, and Tommy should answer at least one before the demo):
+
+| Question | Answer summary | Feedback |
+|---|---|---|
+| What financial question does the app answer, and for whom? | For a company that rents GPUs: how to pay for next month (pay by the hour, reserve, lock in with futures, or buy a price cap) and what each choice costs and risks. | Clear and bounded. |
+| How is the $90,520 pay-as-you-go cost calculated, and in what units? | 50 GPUs × 730 hours × 80% = 29,200 GPU-hours; 29,200 × $3.10 per GPU-hour = $90,520 for the month. | Correct formula and units. |
+| How do you know that number is right? | Redid it on a calculator; the tests check it against hand calculations and outside sources such as Silicon Data's hedging example and CME's contract terms. | Good. Name one specific independent benchmark when asked. |
+| What changes at 95% use instead of 80%? | Reserving becomes cheaper, because a reservation costs the same used or not. Break-even is about 91% = $2.81 ÷ $3.10. | Correct, with the reasoning. |
+| Name one limitation. | Futures are not trading, so futures and option prices are scenarios; the simulation rests on our volatility assumption and is not a forecast. | Correct. Could add: one month, renter's side only. |
 
 | Criterion | Level | Maximum | Awarded | Evidence and next step |
 |---|---|---|---|---|
-| 1. Finance | | 25 | | |
-| 2. Verification | | 25 | | |
-| 3. Working app | | 10 | | |
-| 4. Data and privacy | | 10 | | |
-| 5. Agent supervision | | 10 | | |
-| 6. Group presentation and demo (practice) | | 15 | | |
+| 1. Finance | 4 | 25 | 25.0 | Bounded question, method fits, observed inputs vs scenarios clearly labeled, limitations listed in README and the Method tab. Next: clear the remaining bracketed placeholders. |
+| 2. Verification | 3 | 25 | 21.25 | Tests use independent benchmarks (Silicon Data example, CME tick value, Hull Ch. 15, put-call parity, hand calculations); Josh and Tommy re-checked key numbers by hand. Next: Conner's calculator placeholders in section 1 are still open; attach a current pytest output. |
+| 3. Working app | 3 | 10 | 8.5 | Deployed link, run instructions, screenshots, and invalid-input handling in code. Examiner could not run the app itself. Next: confirm the live app in the demo. |
+| 4. Data and privacy | 4 | 10 | 10.0 | Sources and dates documented; Silicon Data terms of use checked, so the daily index was replaced with labeled pseudo data. |
+| 5. Agent supervision | 2 | 10 | 6.5 | AI use is well documented and the examiner is now used, but the critic review section is empty. Next: run the critic agent and log its findings. |
+| 6. Group presentation and demo (practice) | 3 | 15 | 12.75 | All five answers accurate, but only one member answered in practice. Next: Tommy answers at least one question before the demo. |
+
+Team subtotal (practice estimate): 84.0 / 95
 
 | Student | GitHub username | Own-account commit link | Criterion 7 (5 or 0) |
 |---|---|---|---|
-| | | | |
+| Conner Decker | connerrdecker-boop | https://github.com/connerrdecker-boop/compute-risk-desk/commit/63765ba | 5 |
+| Tommy Convey | tommyconvey-lang | https://github.com/connerrdecker-boop/compute-risk-desk/commit/6867445 | 5 |
+| Josh Wade | joshwade1122-pixel | https://github.com/connerrdecker-boop/compute-risk-desk/commit/fe798bd | 5 |
 
-Use the level conversion in `RUBRIC.md`. Mark evidence the examiner could not see "not assessed",
-and report a complete total only when every criterion is assessed.
+This is a practice estimate. It does not prove numerical correctness or that every student understands the whole app.
