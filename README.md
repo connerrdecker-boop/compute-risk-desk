@@ -128,7 +128,7 @@ reruns from top to bottom on every click), with caching, layout and deployment.
 - The forward curve in the storage tab is Silicon Data's curve for one day, Sep 7, 2026. Curves change, and by late 2026 some reports had the market expecting rents to rise.
 
 ## AI use
-We used Claude (Anthropic) to plan the app, write the code and tests, and draft this README. The question comes from our Nov 17 presentation. Claude looked up the published numbers and their sources on Dec 2, 2026, and every expected value in the tests has its source or its arithmetic written next to it. [Team: add one sentence on what you re-checked by hand yourselves.] Details are in `AI_LOG.md`.
+We used Claude (Anthropic) to plan the app, write the code and tests, and draft this README. The question comes from our Nov 17 presentation. Claude looked up the published numbers and their sources on Dec 2, 2026, and every expected value in the tests has its source or its arithmetic written next to it. Conner and Josh each redid the cost, break-even and futures gain numbers on a calculator, and Conner also redid the cost of carry and implied yield numbers. Details are in `AI_LOG.md`.
 
 ## Team contributions
 | Name | GitHub username | Own-account commit | Main contributions |
