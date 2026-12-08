@@ -29,7 +29,11 @@ second agent's opinion is not proof.
 
 | Date | Commit reviewed | Finding | Severity (high/med/low) | What we did | Test added |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-08 | a140ea4 | Settlement average uses a fixed 30 days (`MONTH_DAYS = 30` in app.py), but CME settles on the average of daily index prices over the actual contract month excluding CME holidays, so real months have 28-31 days and fewer business days. | Low | Not fixed before the demo. Recomputed the cap premium both ways: the effect is a fraction of a cent per GPU-hour. Noted as a simplification. | None |
+| 2026-12-08 | a140ea4 | Bracketed placeholders remain in AI_LOG section 1 (Conner's rows) and README line 131, so some hand checks are claimed but not yet confirmed in writing. | Medium | Josh and Tommy re-checked the Decide, Hedge, margin and storage numbers by hand (rows above). Conner's own placeholders stay until he can confirm them. | None |
+| 2026-12-08 | a140ea4 | The Decide tab compares one month of a one-year reservation with one month of pay as you go. A real reservation commits you for 12 months, so "cheaper by $12,045 a month" holds only if usage stays at 80% all year. | Low | Kept: already listed under Limits on the Method and data tab. We say it out loud in the demo if asked. | None |
+| 2026-12-08 | a140ea4 | Header shows "Status on Dec 2, 2026: Under CFTC review." Still accurate (review extended to Jan 8, 2027), but the date will go stale. | Low | Kept: the date is shown, so the claim is not overstated. | None |
+| 2026-12-08 | a140ea4 | Checked with no problem found: 205 tests pass; hedge at a $4.00 index recomputed by hand (29,200 × 4.00 = 116,800; 40 × 730 × 0.90 = 26,280; net 90,520 = $3.10 per hour); cap premium recomputed with a separate 200,000-path simulation ($0.1222 vs app $0.1227); margin levels labeled as assumptions; pseudo data labeled. Review run in claude.ai (Claude Opus 5.5) following `.github/agents/critic.agent.md`, in the same chat that drafted the demo script, not a fresh session. | n/a | No change needed. | None |
 
 ## 3. Examiner practice
 Run in claude.ai (Claude Opus 5.5) following `.github/agents/examiner.agent.md`, read-only. Practice scores do not determine grades; the instructor does.
